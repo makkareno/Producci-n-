@@ -1,0 +1,283 @@
+<title>Calendario Temporada 1</title>
+<meta name="claude:search" content="Calendario compartido de la temporada 1 de un podcast. Dos partes, QUERVO y la conductora, arrastran barras sobre una línea de semanas para proponer cuándo ocurre cada etapa, cada una con su color, y ven dónde coinciden. Cuando las dos propuestas coinciden se puede fijar la fecha. Parecido a un diagrama de Gantt colaborativo para negociar fechas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta para que dos partes acuerden fechas
+   IDEA una pizarra de producción con tiras de cinta que cada quien mueve
+   PICTURE el Gantt de 6 etapas, dos carriles por etapa (Ana arriba, QUERVO abajo) y la franja donde coinciden
+   COLOUR blanco o negro de QUERVO Studios; ocre para Ana, tinta para QUERVO, verde para lo fijado
+   TYPE Outfit en todos los niveles (marca QUERVO)
+   LAYOUT título y selector arriba, el Gantt ocupa la primera pantalla; en teléfono el Gantt se desliza de lado */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#575a5a,#bdbfbf);--line:light-dark(#d5d7d7,#2a2a2a);--soft:light-dark(#f4f4f2,#121212);
+--ana:light-dark(#9a6200,#e2b045);--ana-on:light-dark(#fff,#000);--ana-soft:light-dark(#f6ecd9,#2b2210);--q:light-dark(#000,#fff);--q-on:light-dark(#fff,#000);--ok:light-dark(#0e7a3c,#7ad69a);--ok-soft:light-dark(#dff1e6,#10261a);--both:light-dark(rgba(14,122,60,.14),rgba(122,214,154,.24))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:28px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+.logo{height:16px;display:block}.logo.d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo.n{display:none}:root:not([data-theme=light]) .logo.d{display:block}}
+:root[data-theme=dark] .logo.n{display:none}:root[data-theme=dark] .logo.d{display:block}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;margin-top:18px}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.lead{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.yo{display:grid;gap:6px;justify-items:end}
+.yo span{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:500 15px Outfit,sans-serif;border:0;background:none;color:var(--ink);padding:10px 18px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true].ana{background:var(--ana);color:var(--ana-on)}
+.seg button[aria-pressed=true].quervo{background:var(--q);color:var(--q-on)}
+.resumen{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:22px 0 12px;font-size:14px;color:var(--mute)}
+.resumen b{color:var(--ink);font-size:22px;font-weight:600;margin-right:4px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:10px;border-radius:3px;display:inline-block}
+.aviso{border:1.5px solid var(--ana);background:var(--ana-soft);padding:10px 14px;border-radius:6px;font-size:14px;margin:0 0 12px}
+.scroll{overflow-x:auto;border-top:1.5px solid var(--ink)}
+.gantt{min-width:980px;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.weeks{display:grid;border-bottom:1px solid var(--line)}
+.weeks div{font-size:11px;color:var(--mute);text-align:center;padding:8px 0 6px;border-left:1px solid var(--line);white-space:nowrap;line-height:1.25}
+.weeks div b{display:block;color:var(--ink);font-size:12px;font-weight:600}
+.corner{border-bottom:1px solid var(--line);font-size:12px;color:var(--mute);padding:8px 10px 6px 0;align-self:end}
+.lab{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);display:grid;gap:6px;align-content:center}
+.lab h3{margin:0;font-size:17px;font-weight:600;line-height:1.2;display:flex;gap:8px;align-items:center}
+.n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;flex:none}
+.st{font-size:13px;color:var(--mute)}
+.st.ok{color:var(--ok);font-weight:600}.st.si{color:var(--ok);font-weight:600}
+.rg{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}.rg.ana{color:var(--ana)}.rg.quervo{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button{font:500 13px Outfit,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+.acts button:hover{border-color:var(--ink)}
+.acts button.fijar{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.track{position:relative;border-bottom:1px solid var(--line);min-height:112px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100%/var(--N)) 100%}
+.lane{position:absolute;left:0;right:0;height:34px}
+.lane.a{top:16px}.lane.q{top:60px}
+.both{position:absolute;top:8px;bottom:8px;background:var(--both);border-radius:6px}
+.bar{position:absolute;top:0;height:34px;border-radius:6px;font-size:13px;font-weight:500;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;user-select:none;touch-action:none;outline-offset:2px}
+.bar.ana{background:var(--ana);color:var(--ana-on)}
+.bar.quervo{background:var(--q);color:var(--q-on)}
+.bar.fija{background:var(--ok);color:var(--bg);top:-1px}
+.bar.mia{cursor:grab;box-shadow:0 0 0 2px var(--bg),0 0 0 4px currentColor}
+.bar.ana.mia{color:var(--ana-on);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ana)}
+.bar.quervo.mia{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--q)}
+.bar.otra{opacity:.9}
+.bar .h{position:absolute;right:0;top:0;bottom:0;width:14px;cursor:ew-resize;background:linear-gradient(to right,transparent 5px,currentColor 5px,currentColor 7px,transparent 7px)}
+.bar.drag{cursor:grabbing;opacity:.85}
+.ghost{position:absolute;top:0;height:34px;white-space:nowrap;overflow:hidden;border:1.5px dashed var(--mute);border-radius:6px;font:500 13px Outfit,sans-serif;color:var(--mute);background:none;padding:0 10px;cursor:pointer}
+.ghost:hover{color:var(--ink);border-color:var(--ink)}
+.who{position:absolute;left:-2px;font-size:10px;color:var(--mute);transform:translateY(-14px)}
+.pie{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 28px;margin-top:22px;font-size:14px;color:var(--mute)}
+.pie b{color:var(--ink)}
+.empezar{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.empezar button{font:600 15px Outfit,sans-serif;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;min-height:44px}
+.empezar button.ana{background:var(--ana);color:var(--ana-on)}.empezar button.quervo{background:var(--q);color:var(--q-on)}
+:focus-visible{outline:2px solid var(--ok)}
+@media(max-width:700px){header{grid-template-columns:minmax(0,1fr)}.yo{justify-items:start}}
+@media(prefers-reduced-motion:no-preference){.bar{transition:left .15s,width .15s}.bar.drag{transition:none}}
+</style>
+
+<div class="band">
+  <img class="logo n" src="quervo-studios_horizontal_positivo_chica.svg" alt="QUERVO Studios">
+  <img class="logo d" src="quervo-studios_horizontal_negativo_chica.svg" alt="QUERVO Studios">
+  <header>
+    <div>
+      <h1>Calendario Temporada 1</h1>
+      <p class="lead">Cada quien arrastra sus barras para proponer cuándo ocurre cada etapa. Donde las dos propuestas se enciman aparece una franja verde; cuando coinciden por completo, se puede fijar la fecha.</p>
+    </div>
+    <div class="yo">
+      <span>Estoy proponiendo como</span>
+      <div class="seg" role="group" aria-label="Quién propone">
+        <button id="como-ana" class="ana" type="button">Ana</button>
+        <button id="como-quervo" class="quervo" type="button">QUERVO</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="resumen" id="resumen" aria-live="polite"></div>
+  <p class="aviso" id="aviso" hidden></p>
+  <div class="scroll"><div class="gantt" id="gantt"></div></div>
+  <div class="empezar" id="empezar" hidden></div>
+
+  <div class="pie">
+    <p><b>Mover:</b> arrastra tu barra, o selecciónala y usa ← →.</p>
+    <p><b>Cambiar duración:</b> arrastra su borde derecho, o usa Mayús + ← →.</p>
+    <p><b>Converger:</b> "Tomar la de Ana" o "Tomar la de QUERVO" copia la otra propuesta en un clic.</p>
+    <p><b>Solo mueves tus barras.</b> Las de la otra parte se ven, pero no se pueden mover.</p>
+  </div>
+</div>
+
+<script>
+{
+const ETAPAS = [
+  {n:1, nombre:"Concepto y marca", sug:[0,5]},
+  {n:2, nombre:"Preparación", sug:[3,4]},
+  {n:3, nombre:"Piloto", sug:[6,3]},
+  {n:4, nombre:"Grabación de la temporada", sug:[8,4]},
+  {n:5, nombre:"Lanzamiento y publicación", sug:[11,11]},
+  {n:6, nombre:"Medición y cierre", sug:[12,12]},
+];
+const N = 30;
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const PARTE = {ana:"Ana", quervo:"QUERVO"};
+
+// Fechas locales (nunca UTC)
+const lunes = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const deIso = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, m-1, d); };
+const sumar = (d, sem) => { const x = new Date(d); x.setDate(x.getDate() + sem*7); return x; };
+const corta = d => `${d.getDate()} ${MES[d.getMonth()]}`;
+const BASE = lunes(new Date());
+const idx = s => Math.round((deIso(s) - BASE) / 6048e5);
+const rango = (i, w) => { const fin = sumar(BASE, i + w - 1); fin.setDate(fin.getDate() + 4); return `${corta(sumar(BASE, i))} – ${corta(fin)}`; };
+
+let como = "quervo";
+try { como = localStorage.getItem("como") || "quervo"; } catch (e) {}
+const props = {};   // "ana-1" -> {inicio, semanas}
+const fijas = {};   // "e1" -> {inicio, semanas}
+let db = null;
+
+function prop(p, n) { const v = props[`${p}-${n}`]; return v ? {i: idx(v.inicio), w: v.semanas} : null; }
+function fija(n) { const v = fijas[`e${n}`]; return v ? {i: idx(v.inicio), w: v.semanas} : null; }
+function estado(n) {
+  const f = fija(n), a = prop("ana", n), q = prop("quervo", n);
+  if (f) return {t:"Fijada · " + rango(f.i, f.w), c:"ok"};
+  if (a && q && a.i === q.i && a.w === q.w) return {t:"Coinciden", c:"si", igual:true};
+  if (a && q) { const d = Math.abs(a.i - q.i) + Math.abs(a.w - q.w); return {t:`Diferencia de ${d} ${d === 1 ? "semana" : "semanas"}`, c:""}; }
+  if (a || q) return {t:`Solo propone ${a ? "Ana" : "QUERVO"}`, c:""};
+  return {t:"Sin propuestas", c:""};
+}
+
+const gantt = document.getElementById("gantt");
+function render() {
+  document.getElementById("como-ana").setAttribute("aria-pressed", como === "ana");
+  document.getElementById("como-quervo").setAttribute("aria-pressed", como === "quervo");
+  const pct = i => (i / N * 100) + "%";
+  let h = `<div class="corner">Semana de</div><div class="weeks" style="grid-template-columns:repeat(${N},1fr)">`;
+  for (let i = 0; i < N; i++) { const d = sumar(BASE, i); h += `<div><b>${d.getDate()}</b>${MES[d.getMonth()]}</div>`; }
+  h += "</div>";
+  for (const e of ETAPAS) {
+    const f = fija(e.n), a = prop("ana", e.n), q = prop("quervo", e.n), st = estado(e.n);
+    const otra = como === "ana" ? "quervo" : "ana", mia = prop(como, e.n), deOtra = prop(otra, e.n);
+    let acts = "";
+    if (f) acts = `<button type="button" data-acc="reabrir" data-n="${e.n}">Reabrir</button>`;
+    else {
+      if (st.igual) acts += `<button type="button" class="fijar" data-acc="fijar" data-n="${e.n}">Fijar estas fechas</button>`;
+      if (deOtra && !st.igual) acts += `<button type="button" data-acc="tomar" data-n="${e.n}">Tomar la de ${PARTE[otra]}</button>`;
+      if (mia) acts += `<button type="button" data-acc="quitar" data-n="${e.n}">Quitar mi propuesta</button>`;
+    }
+    const lineas = f ? "" : [["ana", a], ["quervo", q]].filter(x => x[1]).map(([p, v]) => `<span class="rg ${p}">${PARTE[p]}: ${rango(v.i, v.w)}</span>`).join("");
+    h += `<div class="lab"><h3><span class="n">${e.n}</span>${e.nombre}</h3><span class="st ${st.c}">${st.t}</span>${lineas}<div class="acts">${acts}</div></div>`;
+    h += `<div class="track" style="--N:${N}">`;
+    if (f) {
+      h += `<div class="lane a"><div class="bar fija" style="left:${pct(f.i)};width:${pct(f.w)}" title="${rango(f.i, f.w)}">Fijada · ${f.w} sem</div></div>`;
+    } else {
+      if (a && q) { const s = Math.max(a.i, q.i), t = Math.min(a.i + a.w, q.i + q.w); if (t > s) h += `<div class="both" style="left:${pct(s)};width:${pct(t - s)}"></div>`; }
+      for (const [p, lane, v] of [["ana","a",a],["quervo","q",q]]) {
+        h += `<div class="lane ${lane}">`;
+        if (v) {
+          const yo = p === como;
+          h += `<div class="bar ${p} ${yo ? "mia" : "otra"}" style="left:${pct(v.i)};width:${pct(v.w)}" ${yo ? `tabindex="0" role="slider" aria-label="${e.nombre}, propuesta de ${PARTE[p]}: ${rango(v.i, v.w)}" data-n="${e.n}"` : ""}title="${rango(v.i, v.w)}">${PARTE[p]} · ${v.w} sem${yo ? '<span class="h" aria-hidden="true"></span>' : ""}</div>`;
+        } else if (p === como) {
+          h += `<button type="button" class="ghost" data-acc="proponer" data-n="${e.n}" style="left:${pct(e.sug[0])};width:${pct(e.sug[1])}">+ Proponer</button>`;
+        }
+        h += `</div>`;
+      }
+    }
+    h += `</div>`;
+  }
+  gantt.innerHTML = h;
+  const nf = ETAPAS.filter(e => fija(e.n)).length, nc = ETAPAS.filter(e => estado(e.n).igual).length;
+  document.getElementById("resumen").innerHTML =
+    `<span><b>${nf}</b>de 6 etapas fijadas</span><span><b>${nc}</b>coinciden sin fijar</span>` +
+    `<span class="key"><i class="sw" style="background:var(--ana)"></i>Ana</span><span class="key"><i class="sw" style="background:var(--q)"></i>QUERVO</span>` +
+    `<span class="key"><i class="sw" style="background:var(--both)"></i>Se enciman</span><span class="key"><i class="sw" style="background:var(--ok)"></i>Fijada</span>`;
+  const sinNada = !ETAPAS.some(e => prop(como, e.n) || fija(e.n));
+  const emp = document.getElementById("empezar");
+  emp.hidden = !sinNada;
+  emp.innerHTML = sinNada ? `<button type="button" class="${como}" data-acc="sugerida">Empezar con la secuencia sugerida</button><span class="st">Coloca las 6 etapas de ${PARTE[como]} en un orden razonable a partir de esta semana; luego las mueves.</span>` : "";
+}
+
+// Guardar
+async function guardarProp(p, n, i, w) {
+  const v = {parte: p, etapa: n, inicio: iso(sumar(BASE, i)), semanas: w, editado: new Date().toISOString()};
+  props[`${p}-${n}`] = v; render();
+  if (db) try { await db.collection("propuestas").doc(`${p}-${n}`).set(v); } catch (e) { aviso("No se pudo guardar el cambio. Revisa tu conexión e inténtalo de nuevo."); }
+}
+async function quitarProp(p, n) {
+  delete props[`${p}-${n}`]; render();
+  if (db) try { await db.collection("propuestas").doc(`${p}-${n}`).delete(); } catch (e) { aviso("No se pudo quitar la propuesta."); }
+}
+async function fijar(n, v) {
+  if (v) fijas[`e${n}`] = v; else delete fijas[`e${n}`];
+  render();
+  if (!db) return;
+  try { const ref = db.collection("fijadas").doc(`e${n}`); v ? await ref.set(v) : await ref.delete(); } catch (e) { aviso("No se pudo guardar la fecha fijada."); }
+}
+function aviso(t) { const a = document.getElementById("aviso"); a.textContent = t; a.hidden = !t; }
+
+// Clics
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.id === "como-ana" || b.id === "como-quervo") { como = b.id.slice(5); try { localStorage.setItem("como", como); } catch (e) {} render(); return; }
+  const acc = b.dataset.acc, n = Number(b.dataset.n), e = ETAPAS.find(x => x.n === n);
+  const otra = como === "ana" ? "quervo" : "ana";
+  if (acc === "proponer") guardarProp(como, n, e.sug[0], e.sug[1]);
+  if (acc === "quitar") quitarProp(como, n);
+  if (acc === "tomar") { const o = prop(otra, n); if (o) guardarProp(como, n, o.i, o.w); }
+  if (acc === "fijar") { const a = prop("ana", n); fijar(n, {etapa: n, inicio: iso(sumar(BASE, a.i)), semanas: a.w, fijada: new Date().toISOString()}); }
+  if (acc === "reabrir") fijar(n, null);
+  if (acc === "sugerida") for (const x of ETAPAS) await guardarProp(como, x.n, x.sug[0], x.sug[1]);
+});
+
+// Arrastrar (mover o cambiar duración)
+let drag = null;
+gantt.addEventListener("pointerdown", ev => {
+  const bar = ev.target.closest(".bar.mia"); if (!bar) return;
+  const n = Number(bar.dataset.n), v = prop(como, n), track = bar.closest(".track");
+  drag = {bar, n, i0: v.i, w0: v.w, i: v.i, w: v.w, x0: ev.clientX, col: track.clientWidth / N, resize: ev.target.classList.contains("h")};
+  bar.setPointerCapture(ev.pointerId); bar.classList.add("drag"); ev.preventDefault();
+});
+gantt.addEventListener("pointermove", ev => {
+  if (!drag) return;
+  const d = Math.round((ev.clientX - drag.x0) / drag.col);
+  if (drag.resize) drag.w = Math.max(1, Math.min(N - drag.i0, drag.w0 + d));
+  else drag.i = Math.max(0, Math.min(N - drag.w0, drag.i0 + d));
+  drag.bar.style.left = (drag.i / N * 100) + "%"; drag.bar.style.width = (drag.w / N * 100) + "%";
+});
+function soltar() {
+  if (!drag) return; const d = drag; drag = null; d.bar.classList.remove("drag");
+  if (d.i !== d.i0 || d.w !== d.w0) guardarProp(como, d.n, d.i, d.w); else render();
+}
+gantt.addEventListener("pointerup", soltar);
+gantt.addEventListener("pointercancel", soltar);
+gantt.addEventListener("keydown", ev => {
+  const bar = ev.target.closest(".bar.mia"); if (!bar || !["ArrowLeft","ArrowRight"].includes(ev.key)) return;
+  ev.preventDefault();
+  const n = Number(bar.dataset.n), v = prop(como, n), s = ev.key === "ArrowRight" ? 1 : -1;
+  if (ev.shiftKey) guardarProp(como, n, v.i, Math.max(1, Math.min(N - v.i, v.w + s)));
+  else guardarProp(como, n, Math.max(0, Math.min(N - v.w, v.i + s)), v.w);
+  requestAnimationFrame(() => gantt.querySelector(`.bar.mia[data-n="${n}"]`)?.focus());
+});
+
+render();
+
+// Datos compartidos
+(async () => {
+  const cap = window.claude?.use ? await window.claude.use("db").catch(() => null) : null;
+  if (!cap) { aviso("Vista de prueba: los cambios no se guardan. Para proponer fechas que la otra parte vea, abre esta página con tu cuenta de Claude."); return; }
+  db = cap;
+  let listo = 0;
+  const t = setTimeout(() => aviso("No se pudieron cargar las propuestas todavía. Lo que ves puede no estar al día."), 10000);
+  const llegar = () => { if (++listo >= 2) { clearTimeout(t); aviso(""); } };
+  const leer = (col, destino) => db.collection(col).onSnapshot(snap => {
+    for (const k of Object.keys(destino)) delete destino[k];
+    for (const d of snap.docs) { const v = d.data(); if (v && typeof v.inicio === "string" && Number(v.semanas) >= 1) destino[d.id] = {...v, semanas: Math.min(N, Math.round(Number(v.semanas)))}; }
+    if (!snap.metadata.fromCache) llegar();
+    if (!drag) render();
+  }, () => { clearTimeout(t); aviso("Se perdió la conexión con las propuestas. Vuelve a abrir la página más tarde."); });
+  leer("propuestas", props);
+  leer("fijadas", fijas);
+})();
+}
+</script>
