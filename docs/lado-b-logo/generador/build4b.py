@@ -1,28 +1,23 @@
 import os, cubo2 as C, build as Bd
 LBL, MUTED, BOARD, INK, PAPER = Bd.LBL, Bd.MUTED, Bd.BOARD, Bd.INK, Bd.PAPER
 ANG = [(45, "45° · tu referencia"), (38, "38°"), (32, "32°"), (26, "26°")]
-def cell(psi, name, outline):
-    pct = round(C.purple_share(psi) * 100)
-    o_big, o_av, o_fav = (12, 16, 26) if outline else (0, 0, 0)
-    return f'''<div style="background: {PAPER}; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 18px; align-items: center">
-<div style="height: 250px; display: flex; align-items: center">{C.cube(psi, outline=o_big, h=240)}</div>
-<p style="margin: 0; font-size: 15px; color: {INK}; text-align: center"><strong style="font-weight: 600">{name}</strong> / {pct} % morado</p>
-<div style="display: flex; gap: 16px; align-items: center">
-<div style="width: 110px; height: 110px; border-radius: 50%; background: #E4DEF7; display: flex; align-items: center; justify-content: center">{C.cube(psi, outline=o_av, h=84)}</div>
-<div style="width: 32px; height: 32px; border-radius: 7px; background: #E4DEF7; display: flex; align-items: center; justify-content: center">{C.cube(psi, outline=o_fav, h=28)}</div>
-</div>
+def panel(bg, label, lc):
+    return f'''<div style="background: {bg}; border-radius: 6px; height: 560px; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column">
+<p style="margin: 0; {LBL}; color: {lc}">{label}</p>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">{C.cube(45, outline=12, h=430)}</div>
 </div>'''
-def row(title, note, outline):
-    cells = "".join(cell(p, n, outline) for p, n in ANG)
-    return f'''<section style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; gap: 20px; align-items: baseline"><p style="margin: 0; {LBL}; color: #5A32C0">{title}</p><p style="margin: 0; font-size: 15px; color: {MUTED}">{note}</p></div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">{cells}</div>
-</section>'''
+def mini(bg, size, h, o, rad):
+    return f'<div style="width: {size}px; height: {size}px; border-radius: {rad}; background: {bg}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{C.cube(45, outline=o, h=h)}</div>'
+minis = "".join([
+    Bd.cell("Avatar 110 px", Bd.mini_pair([mini(INK, 110, 84, 16, "50%"), mini(PAPER, 110, 84, 16, "50%")])),
+    Bd.cell("Favicon 32 px", Bd.mini_pair([mini(INK, 32, 28, 26, "7px"), mini(PAPER, 32, 28, 26, "7px")])),
+    Bd.cell("Favicon 16 px", Bd.mini_pair([mini(INK, 16, 15, 40, "3px"), mini(PAPER, 16, 15, 40, "3px")])),
+])
 html = f'''<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ruta 4 · Cubo, ángulos y contorno</title>
+<title>Ruta 4 · Cubo con contorno</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -33,17 +28,26 @@ html = f'''<!doctype html>
 body{{margin:0}}
 </style>
 </helmet>
-<div style="width: 1440px; height: 1290px; box-sizing: border-box; padding: 56px 64px; background: {BOARD}; color: {INK}; display: flex; flex-direction: column; gap: 32px; font-family: Archivo, sans-serif">
+<div style="width: 1440px; height: 990px; box-sizing: border-box; padding: 56px 64px; background: {BOARD}; color: {INK}; display: flex; flex-direction: column; gap: 32px; font-family: Archivo, sans-serif">
 <header style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; {LBL}; color: #5A32C0">Ruta 4 · sobre la referencia de Francisco</p>
-<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: -0.01em">Cubo: ángulos y contorno</h1>
-<p style="margin: 0; font-family: Newsreader, serif; font-style: italic; font-size: 24px; line-height: 1.3">Mientras más gira el cubo / más angosta queda la cara morada y menos pesa a la derecha.</p>
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: -0.01em">Cubo con contorno</h1>
+<p style="margin: 0; font-family: Newsreader, serif; font-style: italic; font-size: 24px; line-height: 1.3">El ángulo de la referencia / LA y DO leen en la misma dirección / el contorno morado reparte el peso.</p>
 </header>
-{row("Sin contorno", "caras blancas, como la referencia", False)}
-{row("Con contorno morado", "el contorno reparte el morado por todo el cubo", True)}
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+{panel(INK, "Sobre tinta", "#A9A49B")}
+{panel(PAPER, "Sobre papel", MUTED)}
+</div>
+<div style="display: flex; gap: 56px; align-items: flex-start">
+{minis}
+<ul style="margin: 30px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.5; color: #2E2C29; display: flex; flex-direction: column; gap: 6px; max-width: 460px">
+<li style="margin: 0">El contorno separa el cubo blanco del fondo claro y reparte el morado</li>
+<li style="margin: 0">En favicon el contorno llena el cuadro: ahí conviene la cara de la B sola</li>
+</ul>
+</div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":1290}}}}'>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":990}}}}'>
 class Component extends DCLogic {{
 renderVals() {{
 return {{}};
@@ -55,4 +59,4 @@ return {{}};
 '''
 os.makedirs(Bd.OUT, exist_ok=True)
 open(Bd.OUT + "Ruta-4b.dc.html", "w").write(html)
-print(len(html), [round(C.purple_share(p)*100) for p, _ in ANG])
+print(len(html))

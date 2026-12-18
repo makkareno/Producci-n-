@@ -25,8 +25,8 @@ def cube(psi=45, e=35.26, outline=0, h=None, uid="c"):
     body = (f'<polygon points="{top}" fill="{WHITE}"></polygon>'
             f'<polygon points="{front}" fill="{WHITE}"></polygon>'
             f'<polygon points="{side}" fill="{PUR}"></polygon>'
-            # LA: corre sobre la arista lateral hacia atrás, como en la referencia
-            f'<g transform="matrix({m((w[0]/S, w[1]/S), (u[0]/S, u[1]/S), L)})" fill="{PUR}">{fit("LA", S, S, 0.08, 0.5*S)}</g>'
+            # LA: lee en la dirección de la arista de enfrente (como DO), con la cabeza de las letras hacia atrás
+            f'<g transform="matrix({m((u[0]/S, u[1]/S), (-w[0]/S, -w[1]/S), Bk)})" fill="{PUR}">{fit("LA", S, S, 0.1, 0.55*S)}</g>'
             f'<g transform="matrix({m((u[0]/S, u[1]/S), (0, dn/S), L)})" fill="{PUR}">{fit("DO", S, S, 0.1)}</g>'
             f'<g transform="matrix({m((w[0]/S, w[1]/S), (0, dn/S), F)})" fill="{WHITE}">{fit("B", S, S, 0.16)}</g>')
     if outline:
