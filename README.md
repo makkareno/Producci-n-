@@ -24,6 +24,7 @@ de forma repetible, episodio tras episodio.
 | [`anexos/equipo-tecnico.md`](anexos/equipo-tecnico.md) | Inventario de equipo por nivel (básico / intermedio / estudio). |
 | [`anexos/archivos-y-nomenclatura.md`](anexos/archivos-y-nomenclatura.md) | Estructura de carpetas, nombres de archivo y política de respaldo. |
 | [`anexos/legal.md`](anexos/legal.md) | Cesión de derechos de invitados, música, patrocinios. |
+| [`docs/nombre/verificacion-nombres.md`](docs/nombre/verificacion-nombres.md) | Verificación del nombre del show: marca en IMPI, podcasts, @ en redes y dominios (dic-2026). |
 | [`plantillas/`](plantillas/) | Plantillas listas para copiar: biblia del show, ficha de episodio, escaleta, hoja de llamado, QC, invitación. |
 | [`plantillas/tareas-por-episodio.csv`](plantillas/tareas-por-episodio.csv) | La matriz en CSV para importar a Notion, Airtable, Sheets, ClickUp o Trello. |
 
