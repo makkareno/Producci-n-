@@ -76,12 +76,18 @@ def _cara_svg(q, dB, tono):
     return f'<path d="{poly_d(*q)} {dB}" fill="{c}" fill-rule="evenodd"></path>'
 
 # ---------- horizontal ----------
-# LADO plano / la B en su cara girada. LADO se centra en la arista izquierda de la cara: la tira dobla ahí.
+# LADO plano / la B en su cara girada, al 82 % de la arista y casi centrada con LADO (prueba B).
+HOR_ESC, HOR_T = 0.82, 0.35      # tamaño de la cara / 1 = LADO en la orilla izquierda, 0 = cara centrada con LADO
 _k = CAP_TIRA / 120; _l, _r = G.ink_bounds(AC, "LADO")
 _bx = (_r - _l) * _k + GAP_TIRA
-d_LADO = text_d(AC, "LADO", (_k, 0, 0, _k, -_l * _k, FH + (E - CAP_TIRA) / 2))
-_qh, d_Bh = cara(_bx, FH)
-HOR_VB = (0, 0, _bx + FW, FH + E)
+HOR_E, _fw, _fh = E * HOR_ESC, FW * HOR_ESC, FH * HOR_ESC
+_fc = CAP_TIRA / 2 - HOR_T * _fh / 2            # centro de la cara
+_oy = _fc - (HOR_E - _fh) / 2                   # esquina superior izquierda
+_qh = ((_bx, _oy), (_bx + _fw, _oy - _fh), (_bx + _fw, _oy - _fh + HOR_E), (_bx, _oy + HOR_E))
+d_Bh = text_d(AC, "B", mul((_fw / S, -_fh / S, 0, HOR_E / S, _bx, _oy), fit("B", S, S, 0.16)))
+d_LADO = text_d(AC, "LADO", (_k, 0, 0, _k, -_l * _k, 0))
+_y0, _y1 = min(0, _oy - _fh), max(CAP_TIRA, _oy + HOR_E)
+HOR_VB = (0, _y0, _bx + _fw, _y1 - _y0)
 def horizontal(tono="color"):
     lc = {"color": PUR, "color-oscuro": PUR_CLARO, "blanco": BLANCO, "negro": NEGRO}[tono]
     return f'<path d="{d_LADO}" fill="{lc}"></path>' + _cara_svg(_qh, d_Bh, "color" if tono.startswith("color") else tono)

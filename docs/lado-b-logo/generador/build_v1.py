@@ -93,8 +93,8 @@ def board_versiones():
                  [tile(PAPER, "Color · fondo claro", c("color", 210), 290), tile(INK, "Color · fondo oscuro", c("color", 210), 290),
                   tile(FOTO, "Blanco · foto o color", c("blanco", 210), 290), tile(PAPER, "Negro · una tinta", c("negro", 210), 290)]) +
              row("Secundaria · horizontal", "solo donde el espacio es muy alargado y delgado: cintillas / encabezados / créditos",
-                 [tile(PAPER, "Color · fondo claro", hz("color", 84), 170), tile(INK, "Color · fondo oscuro", hz("color-oscuro", 84), 170),
-                  tile(FOTO, "Blanco · foto o color", hz("blanco", 84), 170), tile(PAPER, "Negro · una tinta", hz("negro", 84), 170)]) +
+                 [tile(PAPER, "Color · fondo claro", hz("color", 72), 170), tile(INK, "Color · fondo oscuro", hz("color-oscuro", 72), 170),
+                  tile(FOTO, "Blanco · foto o color", hz("blanco", 72), 170), tile(PAPER, "Negro · una tinta", hz("negro", 72), 170)]) +
              row("Monograma · la cara de la B", "favicon / ícono de app / donde el cubo ya no se lee / siempre girada, nunca de frente",
                  [tile(PAPER, "Color", m("color", 104), 170), tile(INK, "Color · fondo oscuro", m("color", 104), 170),
                   tile(FOTO, "Blanco · foto o color", m("blanco", 104), 170), tile(PAPER, "Negro · una tinta", m("negro", 104), 170)]) +
@@ -114,9 +114,9 @@ def proteccion(vb, body, X, h, extra_label):
     return V.svg(big, marks + body, h=h)
 
 def board_proteccion():
-    Xc = V.dn / 2; Xh = V.E / 2; Xm = V.E / 4
+    Xc = V.dn / 2; Xh = V.HOR_E / 2; Xm = V.E / 4
     cards = [("Cubo", proteccion(V.CUBO_VB, V.cubo("color"), Xc, 330, ""), "X = la mitad de la arista vertical del cubo", "64 px de alto / 16 mm impreso", V.svg(V.CUBO_VB, V.cubo("color"), h=64)),
-             ("Horizontal", proteccion(V.HOR_VB, V.horizontal("color"), Xh, 150, ""), "X = la mitad de la arista vertical de la cara de la B", "24 px de alto / 6 mm impreso", V.svg(V.HOR_VB, V.horizontal("color"), h=24)),
+             ("Horizontal", proteccion(V.HOR_VB, V.horizontal("color"), Xh, 150, ""), "X = la mitad de la arista vertical de la cara de la B", "20 px de alto / 5 mm impreso", V.svg(V.HOR_VB, V.horizontal("color"), h=20)),
              ("Monograma", proteccion(V.MONO_VB, V.monograma("color"), Xm, 150, ""), "X = un cuarto de la arista vertical de la cara", "16 px de alto / 4 mm impreso", V.svg(V.MONO_VB, V.monograma("color"), h=16))]
     cols = ""
     for name, diag, xdef, mn, sample in cards:
@@ -130,7 +130,7 @@ def board_proteccion():
     inner = (f'<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">{cols}</div>'
              f'<ul style="margin: 0; padding: 0 0 0 18px; font-size: 16px; line-height: 1.5; color: #2E2C29; display: flex; flex-direction: column; gap: 6px">'
              f'<li style="margin: 0">Abajo de 64 px el cubo pasa a monograma / no se encoge más</li>'
-             f'<li style="margin: 0">La horizontal no baja de 24 px de alto: en créditos más chicos va solo el monograma</li>'
+             f'<li style="margin: 0">La horizontal no baja de 20 px de alto: en créditos más chicos va solo el monograma</li>'
              f'<li style="margin: 0">La B siempre va en su cara girada / nunca de frente ni en un recuadro recto</li><li style="margin: 0">El logo no se deforma / no se gira / no cambia de colores / no lleva sombra ni caja extra</li></ul>')
     return head("Logo v1 · Protección y tamaño mínimo") + root(1440, 1000, "Lado B · logo v1", "Protección y tamaño mínimo",
         "Cuánto aire necesita cada versión / y desde qué tamaño deja de leerse.", inner) + foot(1440, 1000)
