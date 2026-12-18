@@ -10,9 +10,7 @@ FILES = {}
 for t in ("color", "blanco", "negro"): FILES[f"lado-b_cubo_{t}"] = (V.CUBO_VB, V.cubo(t))
 for t in ("color", "color-oscuro", "blanco", "negro"): FILES[f"lado-b_horizontal_{t}"] = (V.HOR_VB, V.horizontal(t))
 for t in ("color", "blanco", "negro"): FILES[f"lado-b_monograma_{t}"] = (V.MONO_VB, V.monograma(t))
-FILES["lado-b_firma-quervo_negro"] = (V.FIRMA_VB, V.firma(V.NEGRO))
-FILES["lado-b_firma-quervo_blanco"] = (V.FIRMA_VB, V.firma(V.BLANCO))
-PNG_LONG = {"cubo": 2000, "horizontal": 3000, "monograma": 1024, "firma-quervo": 2000}
+PNG_LONG = {"cubo": 2000, "horizontal": 3000, "monograma": 1024}
 
 def write_files():
     for d in ("svg", "png", "redes"): os.makedirs(os.path.join(OUTV, d), exist_ok=True)
@@ -29,8 +27,9 @@ def write_files():
     square("lado-b_avatar_tinta_1080", INK, 1080, V.CUBO_VB, V.cubo("color"), 0.66)
     square("lado-b_avatar_lila_1080", LILA, 1080, V.CUBO_VB, V.cubo("color"), 0.66)
     square("lado-b_portada-podcast_3000", PAPER, 3000, V.CUBO_VB, V.cubo("color"), 0.6)
-    for s in (512, 180, 32, 16):
-        jobs.append(dict(html=V.svg(V.MONO_VB, V.monograma("color"), w=s), w=s, h=s, out=f"redes/lado-b_favicon_{s}.png", bg=None))
+    for s in (512, 180, 32, 16):   # la cara ocupa todo el alto del cuadro / centrada
+        inner = V.svg(V.MONO_VB, V.monograma("color"), h=s)
+        jobs.append(dict(html=f'<div style="width:{s}px;height:{s}px;display:flex;align-items:center;justify-content:center">{inner}</div>', w=s, h=s, out=f"redes/lado-b_favicon_{s}.png", bg=None))
     js = os.path.join(HERE, "_png.js"); jf = os.path.join(OUTV, "_jobs.json")
     json.dump(jobs, open(jf, "w"))
     open(js, "w").write("""const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
@@ -94,14 +93,14 @@ def board_versiones():
                  [tile(PAPER, "Color · fondo claro", c("color", 210), 290), tile(INK, "Color · fondo oscuro", c("color", 210), 290),
                   tile(FOTO, "Blanco · foto o color", c("blanco", 210), 290), tile(PAPER, "Negro · una tinta", c("negro", 210), 290)]) +
              row("Secundaria · horizontal", "solo donde el espacio es muy alargado y delgado: cintillas / encabezados / créditos",
-                 [tile(PAPER, "Color · fondo claro", hz("color", 62), 150), tile(INK, "Color · fondo oscuro", hz("color-oscuro", 62), 150),
-                  tile(FOTO, "Blanco · foto o color", hz("blanco", 62), 150), tile(PAPER, "Negro · una tinta", hz("negro", 62), 150)]) +
-             row("Monograma · la cara de la B", "favicon / ícono de app / donde el cubo ya no se lee",
-                 [tile(PAPER, "Color", m("color", 86), 150), tile(INK, "Color · fondo oscuro", m("color", 86), 150),
-                  tile(FOTO, "Blanco · foto o color", m("blanco", 86), 150), tile(PAPER, "Negro · una tinta", m("negro", 86), 150)]) +
+                 [tile(PAPER, "Color · fondo claro", hz("color", 84), 170), tile(INK, "Color · fondo oscuro", hz("color-oscuro", 84), 170),
+                  tile(FOTO, "Blanco · foto o color", hz("blanco", 84), 170), tile(PAPER, "Negro · una tinta", hz("negro", 84), 170)]) +
+             row("Monograma · la cara de la B", "favicon / ícono de app / donde el cubo ya no se lee / siempre girada, nunca de frente",
+                 [tile(PAPER, "Color", m("color", 104), 170), tile(INK, "Color · fondo oscuro", m("color", 104), 170),
+                  tile(FOTO, "Blanco · foto o color", m("blanco", 104), 170), tile(PAPER, "Negro · una tinta", m("negro", 104), 170)]) +
              f'<p style="margin: 0; font-size: 16px; color: #2E2C29"><strong style="font-weight: 600">Regla:</strong> el cubo y la horizontal nunca aparecen en la misma pieza / se usa uno u otro.</p>')
-    return head("Logo v1 · Versiones y color") + root(1440, 1040, "Lado B · logo v1", "Versiones y color",
-        "El cubo es el logo / la horizontal lo acompaña solo donde no cabe / el monograma es para lo más chico.", inner) + foot(1440, 1040)
+    return head("Logo v1 · Versiones y color") + root(1440, 1080, "Lado B · logo v1", "Versiones y color",
+        "El cubo es el logo / la horizontal lo acompaña solo donde no cabe / el monograma es para lo más chico.", inner) + foot(1440, 1080)
 
 def proteccion(vb, body, X, h, extra_label):
     x, y, W, H = vb; pad = X * 1.25
@@ -115,10 +114,10 @@ def proteccion(vb, body, X, h, extra_label):
     return V.svg(big, marks + body, h=h)
 
 def board_proteccion():
-    Xc = V.dn / 2; Xh = V.S / 2; Xm = V.S / 4
+    Xc = V.dn / 2; Xh = V.E / 2; Xm = V.E / 4
     cards = [("Cubo", proteccion(V.CUBO_VB, V.cubo("color"), Xc, 330, ""), "X = la mitad de la arista vertical del cubo", "64 px de alto / 16 mm impreso", V.svg(V.CUBO_VB, V.cubo("color"), h=64)),
-             ("Horizontal", proteccion(V.HOR_VB, V.horizontal("color"), Xh, 150, ""), "X = la mitad del recuadro de la B", "18 px de alto / 5 mm impreso", V.svg(V.HOR_VB, V.horizontal("color"), h=18)),
-             ("Monograma", proteccion(V.MONO_VB, V.monograma("color"), Xm, 150, ""), "X = un cuarto del recuadro", "16 px / 4 mm impreso", V.svg(V.MONO_VB, V.monograma("color"), h=16))]
+             ("Horizontal", proteccion(V.HOR_VB, V.horizontal("color"), Xh, 150, ""), "X = la mitad de la arista vertical de la cara de la B", "24 px de alto / 6 mm impreso", V.svg(V.HOR_VB, V.horizontal("color"), h=24)),
+             ("Monograma", proteccion(V.MONO_VB, V.monograma("color"), Xm, 150, ""), "X = un cuarto de la arista vertical de la cara", "16 px de alto / 4 mm impreso", V.svg(V.MONO_VB, V.monograma("color"), h=16))]
     cols = ""
     for name, diag, xdef, mn, sample in cards:
         cols += (f'<div style="background: {PAPER}; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 18px">'
@@ -131,35 +130,14 @@ def board_proteccion():
     inner = (f'<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">{cols}</div>'
              f'<ul style="margin: 0; padding: 0 0 0 18px; font-size: 16px; line-height: 1.5; color: #2E2C29; display: flex; flex-direction: column; gap: 6px">'
              f'<li style="margin: 0">Abajo de 64 px el cubo pasa a monograma / no se encoge más</li>'
-             f'<li style="margin: 0">La horizontal no baja de 18 px de alto: en créditos más chicos va solo el monograma</li>'
-             f'<li style="margin: 0">El logo no se deforma / no se gira / no cambia de colores / no lleva sombra ni caja extra</li></ul>')
+             f'<li style="margin: 0">La horizontal no baja de 24 px de alto: en créditos más chicos va solo el monograma</li>'
+             f'<li style="margin: 0">La B siempre va en su cara girada / nunca de frente ni en un recuadro recto</li><li style="margin: 0">El logo no se deforma / no se gira / no cambia de colores / no lleva sombra ni caja extra</li></ul>')
     return head("Logo v1 · Protección y tamaño mínimo") + root(1440, 1000, "Lado B · logo v1", "Protección y tamaño mínimo",
         "Cuánto aire necesita cada versión / y desde qué tamaño deja de leerse.", inner) + foot(1440, 1000)
-
-def board_quervo():
-    fw = lambda c, w: V.svg(V.FIRMA_VB, V.firma(c), w=w)
-    portada = (f'<div style="width: 520px; height: 520px; background: {PAPER}; position: relative; flex-shrink: 0">'
-               f'<div style="position: absolute; left: 0; right: 0; top: 70px; display: flex; justify-content: center">{V.svg(V.CUBO_VB, V.cubo("color"), h=290)}</div>'
-               f'<div style="position: absolute; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center">{fw(INK, 150)}</div></div>')
-    cierre = (f'<div style="width: 640px; height: 360px; background: {INK}; position: relative; flex-shrink: 0">'
-              f'<div style="position: absolute; left: 0; right: 0; top: 46px; display: flex; justify-content: center">{V.svg(V.CUBO_VB, V.cubo("color"), h=180)}</div>'
-              f'<div style="position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center">{fw("#FFFFFF", 140)}</div></div>')
-    cap = lambda t: f'<p style="margin: 0; {LBL}; color: {MUTED}">{t}</p>'
-    inner = (f'<div style="display: flex; gap: 40px; align-items: flex-start">'
-             f'<div style="display: flex; flex-direction: column; gap: 12px">{cap("Portada del podcast 1:1")}{portada}</div>'
-             f'<div style="display: flex; flex-direction: column; gap: 12px">{cap("Cierre de video 16:9")}{cierre}'
-             f'<ul style="margin: 18px 0 0; padding: 0 0 0 18px; font-size: 16px; line-height: 1.5; color: #2E2C29; display: flex; flex-direction: column; gap: 8px; max-width: 640px">'
-             f'<li style="margin: 0">La firma va abajo y centrada / separada del cubo por lo menos 2 X</li>'
-             f'<li style="margin: 0">QUERVO siempre en una tinta: negro en fondo claro / blanco en fondo oscuro / nunca en morado</li>'
-             f'<li style="margin: 0">La firma mide a lo mucho la mitad del ancho del cubo / el podcast manda</li>'
-             f'<li style="margin: 0">QUERVO no baja de 140 px de ancho (versión chica) / si no cabe, la firma se quita</li>'
-             f'<li style="margin: 0">Nunca dentro del cubo / nunca en avatares ni favicon</li></ul></div></div>')
-    return head("Logo v1 · Firma con QUERVO") + root(1440, 860, "Lado B · logo v1", "Firma con QUERVO Studios",
-        "Una producción de QUERVO Studios / abajo, chica y en una tinta.", inner) + foot(1440, 860)
 
 if __name__ == "__main__":
     write_files()
     os.makedirs(OUTC, exist_ok=True)
-    for name, fn in (("v1-Versiones.dc.html", board_versiones), ("v1-Proteccion.dc.html", board_proteccion), ("v1-Firma-QUERVO.dc.html", board_quervo)):
+    for name, fn in (("v1-Versiones.dc.html", board_versiones), ("v1-Proteccion.dc.html", board_proteccion)):
         open(os.path.join(OUTC, name), "w").write(fn())
     print(sorted(os.listdir(os.path.join(OUTV, "svg"))), sorted(os.listdir(os.path.join(OUTV, "redes"))))

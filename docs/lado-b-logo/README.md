@@ -18,18 +18,16 @@ Estado: **elegida la ruta 4b.** Es el logo v1.
 | Versión | Uso | Protección (X) | Mínimo |
 |---|---|---|---|
 | Cubo · principal | Perfil / portada / set / cierre de video / todo espacio cuadrado o vertical | ½ arista vertical del cubo | 64 px / 16 mm |
-| Horizontal · secundaria | Solo espacios muy alargados y delgados: cintillas / encabezados / créditos | ½ recuadro de la B | 18 px de alto / 5 mm |
-| Monograma | Favicon / ícono de app / donde el cubo ya no se lee | ¼ del recuadro | 16 px / 4 mm |
+| Horizontal · secundaria | Solo espacios muy alargados y delgados: cintillas / encabezados / créditos | ½ arista vertical de la cara de la B | 24 px de alto / 6 mm |
+| Monograma | Favicon / ícono de app / donde el cubo ya no se lee | ¼ arista vertical de la cara | 16 px de alto / 4 mm |
 
-Reglas: el cubo y la horizontal nunca van en la misma pieza / el nombre no se repite junto al cubo / no se deforma, no se gira, no cambia de color.
-
-Firma: "Una producción de QUERVO Studios" abajo y centrada / a 2X del cubo como mínimo / QUERVO siempre en una tinta (negro o blanco, nunca morado) / a lo mucho la mitad del ancho del cubo / se quita si QUERVO queda debajo de 140 px / nunca en avatares ni favicon.
+Reglas: la B nunca va de frente / siempre en su cara girada, con la misma inclinación que en el cubo: es un lado alterno que da vuelta. El cubo y la horizontal nunca van en la misma pieza / el nombre no se repite junto al cubo / no se deforma, no se gira, no cambia de color.
 
 Color: morado `#6B3FD6` / morado claro `#A98BFF` (LADO sobre fondo oscuro) / tinta `#141414` / papel `#F3EFE8`.
 
 Archivos en `v1/`:
 
-- `svg/`: cubo, horizontal, monograma y firma en color / blanco / negro. Letras en trazos / sin fuentes. El contorno del cubo es un `stroke`.
+- `svg/`: cubo, horizontal y monograma en color / blanco / negro. Letras en trazos / sin fuentes. El contorno del cubo es un `stroke`.
 - `png/`: los mismos con fondo transparente.
 - `redes/`: avatar 1080 (tinta y lila) / portada de podcast 3000 / favicon 512 · 180 · 32 · 16.
 

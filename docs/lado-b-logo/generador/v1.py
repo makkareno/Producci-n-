@@ -1,12 +1,12 @@
 # Lado B · logo v1. Geometría final en coordenadas absolutas (sin fuentes, sin transformaciones).
-# Principal: cubo. Secundaria: horizontal (LADO + B en recuadro), solo en espacios muy alargados. Monograma: la cara de la B.
-import math, os, re
+# Principal: cubo. Secundaria: horizontal (LADO + la B en su cara girada), solo en espacios muy alargados. Monograma: la cara de la B sola.
+import math
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 import glyphs as G
 
-AC = "archivo62-800.ttf"; OUTFIT = "Outfit-Medium.ttf"
+AC = "archivo62-800.ttf"
 PUR, PUR_CLARO, BLANCO, NEGRO, PAPEL = "#6B3FD6", "#A98BFF", "#FFFFFF", "#141414", "#F3EFE8"
 S = 300.0; LINEA = 14.0           # arista del cubo / grosor del contorno
 CAP_TIRA = 0.56 * S; GAP_TIRA = 0.13 * S
@@ -60,45 +60,37 @@ def cubo(tono="color"):
     return (f'<path d="{d_LA} {d_DO}" fill="{c}"></path>'
             f'<path d="{poly_d(F, R, Rb, Fb)} {d_Bc}" fill="{c}" fill-rule="evenodd"></path>' + _lineas(c))
 
-# ---------- horizontal ----------
-_k = CAP_TIRA / 120; _l, _r = G.ink_bounds(AC, "LADO")
-d_LADO = text_d(AC, "LADO", (_k, 0, 0, _k, -_l * _k, (S - CAP_TIRA) / 2))
-_bx = (_r - _l) * _k + GAP_TIRA
-d_Bh = text_d(AC, "B", mul((1, 0, 0, 1, _bx, 0), fit("B", S, S, 0.1, CAP_TIRA)))
-HOR_VB = (0, 0, _bx + S, S)
-def horizontal(tono="color"):
-    if tono in ("color", "color-oscuro"):
-        lc = PUR if tono == "color" else PUR_CLARO
-        return (f'<path d="{d_LADO}" fill="{lc}"></path><rect x="{_bx:.2f}" y="0" width="{S}" height="{S}" fill="{PUR}"></rect>'
-                f'<path d="{d_Bh}" fill="{BLANCO}"></path>')
-    c = {"blanco": BLANCO, "negro": NEGRO}[tono]
-    return f'<path d="{d_LADO}" fill="{c}"></path><path d="{poly_d((_bx, 0), (_bx + S, 0), (_bx + S, S), (_bx, S))} {d_Bh}" fill="{c}" fill-rule="evenodd"></path>'
-
-# ---------- monograma ----------
-d_Bm = text_d(AC, "B", fit("B", S, S, 0.1, CAP_TIRA))
-MONO_VB = (0, 0, S, S)
-def monograma(tono="color"):
+# ---------- la cara de la B (girada como en el cubo) ----------
+# La B nunca va de frente: siempre en su cara lateral / misma inclinación que en el cubo.
+E = S                                   # arista vertical de la cara
+_kf = E / dn; FW, FH = w[0] * _kf, -w[1] * _kf   # ancho de la cara / cuánto sube de izquierda a derecha
+def cara(ox, oy):
+    """Cara con su esquina superior izquierda en (ox, oy). Devuelve (polígono, trazo de la B)."""
+    q = ((ox, oy), (ox + FW, oy - FH), (ox + FW, oy - FH + E), (ox, oy + E))
+    M = (FW / S, -FH / S, 0, E / S, ox, oy)
+    return q, text_d(AC, "B", mul(M, fit("B", S, S, 0.16)))
+def _cara_svg(q, dB, tono):
     if tono == "color":
-        return f'<rect x="0" y="0" width="{S}" height="{S}" fill="{PUR}"></rect><path d="{d_Bm}" fill="{BLANCO}"></path>'
+        return f'<polygon points="{pts(*q)}" fill="{PUR}"></polygon><path d="{dB}" fill="{BLANCO}"></path>'
     c = {"blanco": BLANCO, "negro": NEGRO}[tono]
-    return f'<path d="{poly_d((0, 0), (S, 0), (S, S), (0, S))} {d_Bm}" fill="{c}" fill-rule="evenodd"></path>'
+    return f'<path d="{poly_d(*q)} {dB}" fill="{c}" fill-rule="evenodd"></path>'
 
-# ---------- firma con QUERVO Studios ----------
-_Q = os.path.join(os.path.dirname(__file__), "..", "..", "..", "sistema", "public", "marca", "quervo-studios_horizontal_positivo_chica.svg")
-_q_inner = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", open(_Q).read(), flags=re.S)
-Q_W, Q_H = 255.65, 28.93
-_lab_cap = 9.5; _lab_track = 160
-_lab_l, _lab_r = G.ink_bounds(OUTFIT, "UNA PRODUCCIÓN DE", 120, _lab_track)
-LAB_W = (_lab_r - _lab_l) * _lab_cap / 120
-_ACC = 2.6   # aire para el acento de la Ó
-FIRMA_W, FIRMA_H = max(Q_W, LAB_W), _ACC + _lab_cap + 9 + Q_H
-def firma(c=NEGRO):
-    k = _lab_cap / 120
-    lab = text_d(OUTFIT, "UNA PRODUCCIÓN DE", (k, 0, 0, k, (FIRMA_W - LAB_W) / 2 - _lab_l * k, _ACC), _lab_track)
-    q = _q_inner.replace("#000000", c)
-    return (f'<path d="{lab}" fill="{c}"></path>'
-            f'<g transform="translate({(FIRMA_W - Q_W) / 2:.2f} {_ACC + _lab_cap + 9:.2f}) translate(-127.11 480.72)">{q}</g>')
-FIRMA_VB = (0, 0, FIRMA_W, FIRMA_H)
+# ---------- horizontal ----------
+# LADO plano / la B en su cara girada. LADO se centra en la arista izquierda de la cara: la tira dobla ahí.
+_k = CAP_TIRA / 120; _l, _r = G.ink_bounds(AC, "LADO")
+_bx = (_r - _l) * _k + GAP_TIRA
+d_LADO = text_d(AC, "LADO", (_k, 0, 0, _k, -_l * _k, FH + (E - CAP_TIRA) / 2))
+_qh, d_Bh = cara(_bx, FH)
+HOR_VB = (0, 0, _bx + FW, FH + E)
+def horizontal(tono="color"):
+    lc = {"color": PUR, "color-oscuro": PUR_CLARO, "blanco": BLANCO, "negro": NEGRO}[tono]
+    return f'<path d="{d_LADO}" fill="{lc}"></path>' + _cara_svg(_qh, d_Bh, "color" if tono.startswith("color") else tono)
+
+# ---------- monograma: la cara sola ----------
+_qm, d_Bm = cara(0, FH)
+MONO_VB = (0, 0, FW, FH + E)
+def monograma(tono="color"):
+    return _cara_svg(_qm, d_Bm, tono)
 
 def svg(vb, body, h=None, w=None, label="Lado B", file=False):
     x, y, W, H = vb
