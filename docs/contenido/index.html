@@ -141,10 +141,10 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 <div>
 <h1>Un capítulo de 42 minutos: gancho, cinco actos y cierre.</h1>
-<p class="lead">Cada episodio va de lo básico a lo que nadie cuenta y termina en risa. Proponemos diez secciones: cinco van en todos los capítulos y cinco rotan según el invitado. Hay cinco variantes de formato y cinco primeros capítulos para arrancar.</p>
+<p class="lead">Cada episodio va de lo básico a lo que nadie cuenta y termina en risa. Proponemos quince secciones: cinco van en todos los capítulos y diez rotan según el invitado. Hay cinco variantes de formato y cinco primeros capítulos para arrancar.</p>
 <div class="facts">
 <div><b>42 min</b><span>publicado</span></div>
-<div><b>10</b><span>secciones</span></div>
+<div><b>15</b><span>secciones</span></div>
 <div><b>6</b><span>reels por capítulo</span></div>
 <div><b>5</b><span>capítulos tentativos</span></div>
 </div>
@@ -178,8 +178,8 @@ footer{font-size:14px;color:var(--mute)}
 <div class="box">
 <h3>Antes de grabar le pedimos al invitado</h3>
 <ul>
-<li>Un objeto de su trabajo (si toca «Lo que traje»).</li>
 <li>Dos o tres anécdotas de error o de llamado imposible.</li>
+<li>Si toca «Una voz de fuera», el contacto de quien grabará el audio.</li>
 <li>Los temas de los que no quiere hablar.</li>
 </ul>
 </div>
@@ -196,8 +196,8 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap">
 <div class="intro">
 <span class="tag">2 · Secciones</span>
-<h2>Cinco secciones fijas y cinco que rotan.</h2>
-<p class="lead">Las fijas le dan identidad al programa: el público sabe qué viene. Las que rotan se eligen según el invitado; entran una o dos por capítulo.</p>
+<h2>Cinco secciones fijas y diez que rotan.</h2>
+<p class="lead">Las fijas le dan identidad al programa: el público sabe qué viene. Las que rotan se eligen según el invitado; entran una o dos por capítulo. Las marcadas como nuevas se suman en esta versión.</p>
 <p class="reel si" style="font-weight:400">Sirve como reel vertical 9:16</p>
 </div>
 <div class="grid" id="cards"></div>
@@ -270,12 +270,12 @@ const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const blocks=[
 {n:"Gancho",s:40,k:"t",sub:"Antes del logo",d:"La mejor frase del capítulo, sin contexto. Se elige en edición.",p:"Subtítulos"},
 {n:"Entrada",s:10,k:"t",sub:"Pase",d:"Fondo blanco, prende el glow, entra el logo con el episodio y el invitado.",p:"Pantalla de entrada"},
-{n:"Bienvenida",s:120,k:"m",sub:"Ana presenta",d:"Ana presenta al invitado en sus palabras. Si toca «Lo que traje», el objeto llega a la mesa aquí.",p:"Cintillo de nombre"},
+{n:"Bienvenida",s:120,k:"m",sub:"Ana presenta",d:"Ana presenta al invitado en sus palabras: quién es y por qué está hoy en la mesa.",p:"Cintillo de nombre"},
 {n:"Acto 1 · Preámbulo",s:360,k:"a",sub:"Quién eres",d:"Quién eres y cómo llegaste ahí. La primera chamba, el primer «sí».",p:"Pantalla dividida"},
 {n:"Acto 2 · Explícamelo",s:300,k:"a",sub:"Sección fija",d:"«Explícamelo como si tuviera 5 años»: el oficio en palabras simples.",p:"Cortinilla 1 · gráfico Dato"},
-{n:"Acto 3 · El día a día",s:540,k:"a",sub:"Gajes del oficio",d:"El proceso, lo bueno y lo difícil. Aquí entran las secciones que rotan: el llamado más imposible, mito o verdad o cámbiame el oficio.",p:"Gráfico Dato · pantalla dividida"},
+{n:"Acto 3 · El día a día",s:540,k:"a",sub:"Gajes del oficio",d:"El proceso, lo bueno y lo difícil. Aquí entran una o dos de las secciones que rotan, como el llamado más imposible, mito o verdad o así no es.",p:"Gráfico Dato · pantalla dividida"},
 {n:"Acto 4 · Lo que nadie cuenta",s:600,k:"a",sub:"Sección fija",d:"El despido, el trabajo sin paga, el día que quiso renunciar. Cierra con «La vez que la regamos».",p:"Cortinilla 2 · gráfico Frase"},
-{n:"Acto 5 · Yo nunca nunca",s:360,k:"a",sub:"Sección fija",d:"Tarjetas del oficio y paletas de green flag y red flag. Bajamos la intensidad del acto anterior con risa.",p:"Cortinilla 3 · paletas y tarjetas"},
+{n:"Acto 5 · Yo nunca nunca",s:360,k:"a",sub:"Sección fija",d:"Ronda rápida si toca, luego tarjetas del oficio y paletas de green flag y red flag. Bajamos la intensidad del acto anterior con risa.",p:"Cortinilla 3 · paletas y tarjetas"},
 {n:"Cierre",s:150,k:"m",sub:"La pregunta de la casa",d:"La misma pregunta a todos los invitados. Después, dónde seguir al invitado y quién viene la próxima semana.",p:"Créditos · patrocinio"},
 {n:"Salida",s:20,k:"t",sub:"Pase",d:"Próximo episodio y videos sugeridos.",p:"Pantalla de salida"}
 ];
@@ -307,37 +307,42 @@ const secs=[
 {n:"La vez que la regamos",f:1,a:"Acto 4, al final",d:"3 min",m:"El peor error en el trabajo, con detalle: qué pasó, quién se dio cuenta y cómo se arregló, o si no se arregló.",r:"si"},
 {n:"Yo nunca nunca",f:1,a:"Acto 5",d:"5 a 6 min",m:"Ana lee tarjetas hechas para ese oficio. El invitado levanta green flag o red flag y cuenta la que quiera.",r:"si"},
 {n:"La pregunta de la casa",f:1,a:"Cierre",d:"1 min",m:"La misma pregunta a todos, al final y sin aviso. Al cierre de temporada se arma un video con todas las respuestas.",r:"si"},
-{n:"Lo que traje",f:0,a:"Bienvenida",d:"2 min",m:"El invitado trae un objeto de su trabajo y lo deja en la mesa. Queda a cuadro todo el capítulo y sirve para la miniatura.",r:"si"},
 {n:"El llamado más imposible",f:0,a:"Acto 3",d:"3 min",m:"El horario, el encargo o la condición más absurda que le han pedido. Con actores es el llamado a set; con otros oficios, el pedido del cliente o del jefe.",r:"si"},
 {n:"Mito o verdad",f:0,a:"Acto 3",d:"3 min",m:"Ana trae tres cosas que todos creemos de ese oficio. El invitado dice si es mito o verdad y explica por qué.",r:"si"},
-{n:"Cámbiame el oficio",f:0,a:"Acto 3",d:"3 a 4 min",m:"Ana intenta algo del oficio del invitado en 60 segundos: dar un aviso de cabina, detectar un correo falso, vender la taza de la mesa. Si se anima, el invitado lee una escena de telenovela.",r:"si"},
+{n:"Diccionario del oficio",f:0,a:"Acto 2",d:"2 a 3 min",m:"El invitado dice tres palabras de la jerga de su oficio. Ana intenta adivinar qué significan antes de que las explique, y cada una sale en pantalla como Dato.",r:"si",nv:1},
+{n:"Así no es",f:0,a:"Acto 3",d:"3 min",m:"Ana describe cómo pintan ese oficio las películas, las series o las telenovelas, como el hacker que teclea rápido y dice «estoy dentro». El invitado cuenta cómo es en realidad. Se describe la escena: no usamos clips sin licencia.",r:"si",nv:1},
+{n:"Lo que no salió a cuadro",f:0,a:"Acto 3",d:"3 min",m:"Algo gracioso o absurdo que pasó en un día de trabajo y que nadie vio: lo que pasaba detrás de la cámara, del mostrador o de la cabina. Es el lado ligero de «Lo que nadie cuenta».",r:"si",nv:1},
+{n:"Una voz de fuera",f:0,a:"Acto 3",d:"2 min",m:"Alguien que trabajó con el invitado manda un audio o video corto con una pregunta o una anécdota, y el invitado lo escucha a cuadro por primera vez. Se pide permiso por escrito a quien lo manda.",r:"si",nv:1},
+{n:"La crítica más dura",f:0,a:"Acto 4",d:"2 a 3 min",m:"El invitado lee en voz alta el peor comentario, reseña o queja que ha recibido y cuenta qué pensó la primera vez que lo leyó.",r:"si",nv:1},
+{n:"El primer sueldo",f:0,a:"Acto 1",d:"2 min",m:"En qué se gastó su primer sueldo de ese oficio y cuánto le duró. Entra en el Preámbulo, como parte de cómo llegó ahí.",r:"si",nv:1},
+{n:"Ronda rápida",f:0,a:"Acto 5, antes del juego",d:"1 a 2 min",m:"Diez preguntas en 60 segundos, de una palabra o de esto o aquello: ¿madrugar o desvelarse?, ¿escena de llanto o de pelea?, ¿cliente que regatea o cliente que no contesta?",r:"si",nv:1},
 {n:"Preguntas del público",f:0,a:"Cierre",d:"2 a 3 min",m:"Preguntas que llegan por la historia «Pregúntale a Ana». Ana elige dos y se las hace al invitado. Arranca en el capítulo 3, cuando ya hay comunidad.",r:"historia"}
 ];
 const rl={si:["si","Reel 9:16"],cita:["no","Mejor como cita 4:5"],historia:["no","Va en historias, no en reel"]};
 document.getElementById('cards').innerHTML=secs.map(s=>`<article class="card${s.f?' fija':''}">
 <div class="hd"><h3>${esc(s.n)}</h3><span class="pill">${s.f?'Fija':'Rota'}</span></div>
 <p>${esc(s.m)}</p>
-<div class="meta"><span>${esc(s.a)}</span><span>${esc(s.d)}</span></div>
+<div class="meta"><span>${esc(s.a)}</span><span>${esc(s.d)}</span>${s.nv?'<span><b style="color:var(--ink);font-weight:500">Nueva</b></span>':''}</div>
 <span class="reel ${rl[s.r][0]}">${rl[s.r][1]}</span></article>`).join('');
 
-const six=[["La mejor frase","El gancho del capítulo"],["Explícamelo","El oficio en un minuto"],["La vez que la regamos","La anécdota completa"],["Yo nunca nunca","Una tarjeta y su paleta"],["La que rota","Llamado, mito o cámbiame"],["La pregunta de la casa","La respuesta del invitado"]];
+const six=[["La mejor frase","El gancho del capítulo"],["Explícamelo","El oficio en un minuto"],["La vez que la regamos","La anécdota completa"],["Yo nunca nunca","Una tarjeta y su paleta"],["Una de las que rotan","Diccionario, así no es, la crítica…"],["La pregunta de la casa","La respuesta del invitado"]];
 document.getElementById('six').innerHTML=six.map(([a,b])=>`<div class="phone"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
 const vars=[
-["Colega de actuación","En casa","Set","42 min","Ana conoce el medio: comparte más y traduce el lenguaje de set para el público. «Explícamelo» se vuelve «cómo se hace»: llorar a cuadro, grabar 30 escenas en un día.","Lo que traje, El llamado más imposible, La vez que la regamos"],
-["Otro oficio","Fuera de casa","Set","42 min","Ana llega sin saber y pregunta como el público. «Explícamelo» crece a 6 minutos y hay más gráficos Dato.","Mito o verdad, Cámbiame el oficio"],
-["En locación","De visita","El lugar de trabajo del invitado","30 a 35 min","Arranca con un recorrido de 5 minutos con cámara en mano y la conversación sigue ahí mismo, sentados. Pide permisos, sonido extra y un día de scouting.","Cámbiame el oficio en vivo; «Lo que traje» se vuelve «lo que hay aquí»"],
+["Colega de actuación","En casa","Set","42 min","Ana conoce el medio: comparte más y traduce el lenguaje de set para el público. «Explícamelo» se vuelve «cómo se hace»: llorar a cuadro, grabar 30 escenas en un día.","El llamado más imposible, Lo que no salió a cuadro, Una voz de fuera, La crítica más dura"],
+["Otro oficio","Fuera de casa","Set","42 min","Ana llega sin saber y pregunta como el público. «Explícamelo» crece a 6 minutos y hay más gráficos Dato.","Mito o verdad, Diccionario del oficio, Así no es"],
+["En locación","De visita","El lugar de trabajo del invitado","30 a 35 min","Arranca con un recorrido de 5 minutos con cámara en mano y la conversación sigue ahí mismo, sentados. Pide permisos, sonido extra y un día de scouting.","Diccionario del oficio con lo que hay alrededor, El llamado más imposible"],
 ["Dos versiones","Dúo","Set","45 a 50 min","Dos personas que trabajaron juntas, como una actriz y su director o un piloto y una sobrecargo, cuentan la misma anécdota cada quien a su manera.","La vez que la regamos a dos voces, Yo nunca nunca entre ellos"],
 ["Especial de cierre","Lado B de Lado B","Set","25 a 30 min","Lo que no salió en la temporada: tomas falladas del propio programa, la pregunta de la casa de todos los invitados y preguntas del público para Ana.","La pregunta de la casa (todas), Preguntas del público"]
 ];
 document.getElementById('vars').innerHTML=vars.map(v=>`<tr><td>${esc(v[0])}<small>${esc(v[1])}</small></td><td>${esc(v[2])}</td><td>${esc(v[3])}</td><td>${esc(v[4])}</td><td>${esc(v[5])}</td></tr>`).join('');
 
 const eps=[
-{n:"01",o:"Actuación",d:"42 min",t:"¿Cuál fue el llamado más imposible?",i:"Colega de telenovela de la generación de Ana",v:"Colega de actuación · en casa",s:["Lo que traje","Explícamelo","El llamado más imposible","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","La pregunta de la casa"],w:"Arranca donde Ana tiene más confianza y la gente se abre con ella. Es el piloto natural."},
-{n:"02",o:"Aviación",d:"42 min",t:"¿Qué pasa en la cabina cuando hay turbulencia?",i:"Piloto comercial",v:"Otro oficio · fuera de casa",s:["Mito o verdad","Explícamelo","Cámbiame el oficio","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","La pregunta de la casa"],w:"Es la pregunta con la que abre el press kit. Marca desde el segundo capítulo que el programa no es solo de actores."},
-{n:"03",o:"Actuación",d:"42 min",t:"La vez que la regamos.",i:"Actor de telenovela de los 2000",v:"Colega de actuación · en casa",s:["Explícamelo","El llamado más imposible","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","Preguntas del público","La pregunta de la casa"],w:"Vuelve al público de la nostalgia y estrena las preguntas del público, que ya se juntaron en historias."},
-{n:"04",o:"Gajes del oficio",d:"42 min",t:"¿Cómo se atrapa a un hacker?",i:"Ingeniera en ciberseguridad",v:"Otro oficio · fuera de casa",s:["Explícamelo","Mito o verdad","Cámbiame el oficio","Lo que nadie cuenta","Yo nunca nunca","La pregunta de la casa"],w:"Es un oficio invisible que a todos nos toca. «¿Me escuchan por el celular?» es un mito o verdad que engancha solo."},
-{n:"05",o:"Ventas · locación",d:"35 min",t:"¿Quién paga un auto de lujo en efectivo?",i:"Vendedor de autos de lujo, en su agencia",v:"En locación · de visita",s:["Recorrido","El llamado más imposible","Cámbiame el oficio","Lo que nadie cuenta","Yo nunca nunca","La pregunta de la casa"],w:"Prueba el formato en locación cuando el equipo ya tiene cuatro capítulos de rodaje en set."}
+{n:"01",o:"Actuación",d:"42 min",t:"¿Cuál fue el llamado más imposible?",i:"Colega de telenovela de la generación de Ana",v:"Colega de actuación · en casa",s:["Explícamelo","El llamado más imposible","Lo que no salió a cuadro","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","La pregunta de la casa"],w:"Arranca donde Ana tiene más confianza y la gente se abre con ella. Es el piloto natural."},
+{n:"02",o:"Aviación",d:"42 min",t:"¿Qué pasa en la cabina cuando hay turbulencia?",i:"Piloto comercial",v:"Otro oficio · fuera de casa",s:["Explícamelo","Diccionario del oficio","Mito o verdad","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","La pregunta de la casa"],w:"Es la pregunta con la que abre el press kit. Marca desde el segundo capítulo que el programa no es solo de actores."},
+{n:"03",o:"Actuación",d:"42 min",t:"La vez que la regamos.",i:"Actor de telenovela de los 2000",v:"Colega de actuación · en casa",s:["Explícamelo","Una voz de fuera","Lo que nadie cuenta","La crítica más dura","La vez que la regamos","Yo nunca nunca","Preguntas del público","La pregunta de la casa"],w:"Vuelve al público de la nostalgia. Un colega de aquella época manda un audio, y se estrenan las preguntas del público que ya se juntaron en historias."},
+{n:"04",o:"Gajes del oficio",d:"42 min",t:"¿Cómo se atrapa a un hacker?",i:"Ingeniera en ciberseguridad",v:"Otro oficio · fuera de casa",s:["Explícamelo","Así no es","Mito o verdad","Lo que nadie cuenta","Yo nunca nunca","La pregunta de la casa"],w:"Es un oficio invisible que a todos nos toca. «¿Me escuchan por el celular?» engancha solo, y el hacker de película da para «Así no es»."},
+{n:"05",o:"Ventas · locación",d:"35 min",t:"¿Quién paga un auto de lujo en efectivo?",i:"Vendedor de autos de lujo, en su agencia",v:"En locación · de visita",s:["Recorrido","El primer sueldo","El llamado más imposible","Lo que nadie cuenta","Ronda rápida","Yo nunca nunca","La pregunta de la casa"],w:"Prueba el formato en locación cuando el equipo ya tiene cuatro capítulos de rodaje en set."}
 ];
 document.getElementById('eps').innerHTML=eps.map(e=>`<article class="ep">
 <div><span class="tag">Ep. ${esc(e.n)} / ${esc(e.o)} / ${esc(e.d)}</span><h3>${esc(e.t)}</h3><p>${esc(e.w)}</p></div>
@@ -348,7 +353,7 @@ const qs=[
 ["¿Cuál es la pregunta de la casa?","Proponemos «¿Qué es lo que nunca sale a cuadro de tu trabajo?», porque repite la frase del programa. Otras opciones: «¿Cuál es el lado B de tu oficio, en una frase?» o «Si lo dejaras mañana, ¿qué extrañarías primero?»."],
 ["¿42 minutos o 40?","El press kit dice 40. Proponemos 42 porque el gancho y la pregunta de la casa suman casi dos minutos. Lo confirmamos con el piloto."],
 ["¿Ana cuenta también su propia «vez que la regamos»?","Proponemos que sí, cuando ella quiera y no en todos los capítulos: abre al invitado y hace sentir que es una conversación, no una entrevista."],
-["¿Ana se anima a «Cámbiame el oficio»? ¿Y el invitado a leer una escena de telenovela?","Proponemos probarlo en el capítulo 2. Es la sección con más potencial para redes, pero solo funciona si a Ana le divierte."],
+["¿Con cuáles de las diez secciones que rotan arrancamos?","Proponemos cuatro para los primeros capítulos: el llamado más imposible, mito o verdad, diccionario del oficio y la crítica más dura. Las demás se prueban desde el capítulo 4 y se quedan las que funcionen."],
 ["¿Abrimos con el gancho o con Ana saludando?","El manual pone el gancho antes del logo. Proponemos gancho de 40 segundos y luego Ana; así el reel de la mejor frase sale del mismo corte."],
 ["¿Anunciamos al invitado antes para recibir preguntas del público?","Proponemos anunciarlo dos o tres días antes en historias, con la plantilla de cuenta regresiva, y pedir preguntas sobre su oficio."],
 ["¿Arrancamos en casa o con otro oficio?","Proponemos el capítulo 1 con una colega: es donde Ana tiene más confianza. El capítulo 2 ya rompe con un oficio inesperado."],
