@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lado B · Contenido del programa</title>
+<meta name="claude:search" content="Documento de contenido de un podcast en video: la estructura base de un capítulo con sus bloques y duraciones, las secciones fijas y las que rotan, las variantes de formato y los primeros capítulos tentativos. Se ve como un documento editorial en blanco y negro, con una línea de tiempo del episodio y fichas de sección. También sirve como escaleta tipo, biblia del show o formato del programa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#0b0b0c,#fff);--mute:light-dark(#5e5e5e,#a6a6a6);
+--soft:light-dark(#f4f4f2,#161617);--line:light-dark(#d9d9d6,#2c2c2e);
+--seg:light-dark(#0b0b0c,#fff);--seg-on:light-dark(#fff,#0b0b0c);
+--mid:light-dark(#6b6b6b,#8f8f8f);--mid-on:light-dark(#fff,#0b0b0c);
+--glow1:#6b4ee6;--glow2:#8a6cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{background:var(--soft)}
+.tag{font:500 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:62ch}
+.note{font-size:14px;color:var(--mute);max-width:70ch}
+.intro{display:grid;gap:14px;margin-bottom:32px;max-width:760px}
+
+/* Cabecera */
+header.band{padding-bottom:28px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:clamp(28px,5vw,56px)}
+.draft{font-size:14px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:end}
+.mark{position:relative;isolation:isolate;padding:10px 0 4px}
+.mark::before{content:"";position:absolute;z-index:-1;left:-6%;top:-30%;width:78%;height:150%;
+background:radial-gradient(closest-side,var(--glow2),var(--glow1) 45%,transparent);opacity:.55;filter:blur(28px)}
+.word{font-weight:800;font-size:clamp(64px,11vw,148px);line-height:.88;letter-spacing:-.035em}
+.tagline{font-size:clamp(18px,2vw,22px);margin-top:14px}
+.hero h1{font-size:clamp(32px,4.2vw,52px);margin-bottom:18px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px;padding-top:18px;border-top:2px solid var(--ink)}
+.facts b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1;font-weight:800}
+.facts span{font-size:14px;color:var(--mute)}
+
+nav.scroll{display:flex;gap:8px;padding-block:14px;border-block:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{font-size:15px;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Línea de tiempo */
+.line{display:flex;height:clamp(120px,16vw,190px);gap:3px;margin-block:8px 10px}
+.seg{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:10px;background:var(--seg);color:var(--seg-on);border-radius:4px;overflow:hidden}
+.seg.t{background:var(--soft);color:var(--ink);padding:10px 4px;border:1px solid var(--line)}
+.seg.m{background:var(--mid);color:var(--mid-on)}
+.seg b{font-size:clamp(13px,1.3vw,17px);line-height:1.15;font-weight:700}
+.seg i{font:500 13px "IBM Plex Mono",monospace;font-style:normal;opacity:.85}
+.seg.n b,.seg.n i{display:none}
+.ruler{display:flex;justify-content:space-between;font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px;background:var(--seg)}
+.key .km::before{background:var(--mid)}.key .kt::before{background:var(--soft);border:1px solid var(--line)}
+
+.blocks{margin-top:40px;border-top:2px solid var(--ink)}
+.blk{display:grid;grid-template-columns:92px minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.blk .tm{font:500 14px "IBM Plex Mono",monospace}
+.blk h3 small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px}
+.blk .pz{font-size:14px;color:var(--mute)}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px}
+.box{background:var(--soft);padding:22px;border-radius:6px}
+.box h3{margin-bottom:10px}
+.box ul{margin:0;padding-left:18px}.box li{margin-block:4px}
+.yt{font:500 14px/1.9 "IBM Plex Mono",monospace;margin-top:6px}
+
+/* Secciones */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:22px;display:grid;gap:12px;align-content:start}
+.card.fija{border-color:var(--ink)}
+.card .hd{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.pill{font-size:13px;font-weight:500;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid var(--ink)}
+.fija .pill{background:var(--ink);color:var(--bg)}
+.reel{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.reel::before{content:"";width:11px;height:19px;border:2px solid currentColor;border-radius:3px;flex:none}
+.reel.si::before{background:currentColor}
+.reel.no{color:var(--mute);font-weight:400}
+
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
+.phone{aspect-ratio:9/16;background:var(--seg);color:var(--seg-on);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.phone b{font-size:clamp(13px,1.3vw,16px);line-height:1.15}
+.phone span{font-size:13px;opacity:.8}
+
+/* Tabla */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;padding:10px 14px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:20%}
+td:first-child small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+
+/* Capítulos */
+.eps{display:grid;gap:16px}
+.ep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;padding:26px;border-radius:6px;background:var(--seg);color:var(--seg-on)}
+.ep:nth-child(even){background:var(--soft);color:var(--ink)}
+.ep .tag{color:inherit;opacity:.75}
+.ep h3{font-size:clamp(24px,3vw,34px);line-height:1.08;margin-block:10px 12px}
+.ep p{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:13px;border:1px solid currentColor;border-radius:999px;padding:3px 10px}
+.ep dl{margin:0;display:grid;gap:10px;font-size:15px}
+.ep dt{font-size:13px;opacity:.7}.ep dd{margin:0}
+
+/* Preguntas */
+.qs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.qs li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--line)}
+.qs b{font-size:18px;line-height:1.3}
+.qs p{font-size:15px;color:var(--mute)}
+.qs p strong{color:var(--ink);font-weight:500}
+footer{font-size:14px;color:var(--mute)}
+
+@media(max-width:860px){.hero,.ep,.qs li{grid-template-columns:minmax(0,1fr)}.blk{grid-template-columns:80px minmax(0,1fr)}.blk>p{grid-column:2}.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}.line{height:110px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<div class="top">
+<span class="tag">QUERVO Studios · Contenido del programa · v0.1</span>
+<span class="draft">Borrador para revisar con Ana. Nada está confirmado.</span>
+</div>
+<div class="hero">
+<div class="mark">
+<div class="word">LADO B</div>
+<p class="tagline">Lo que nunca sale a cuadro</p>
+</div>
+<div>
+<h1>Un capítulo de 42 minutos: gancho, cinco actos y cierre.</h1>
+<p class="lead">Cada episodio va de lo básico a lo que nadie cuenta y termina en risa. Proponemos diez secciones: cinco van en todos los capítulos y cinco rotan según el invitado. Hay cinco variantes de formato y cinco primeros capítulos para arrancar.</p>
+<div class="facts">
+<div><b>42 min</b><span>publicado</span></div>
+<div><b>10</b><span>secciones</span></div>
+<div><b>6</b><span>reels por capítulo</span></div>
+<div><b>5</b><span>capítulos tentativos</span></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="scroll band" aria-label="Secciones del documento" style="padding-block:10px">
+<a href="#estructura">Estructura</a><a href="#secciones">Secciones</a><a href="#reels">Reels</a><a href="#variantes">Variantes</a><a href="#capitulos">Primeros capítulos</a><a href="#preguntas">Preguntas para Ana</a>
+</nav>
+
+<section class="band" id="estructura">
+<div class="wrap">
+<div class="intro">
+<span class="tag">1 · Estructura base</span>
+<h2>Así corre un capítulo, minuto a minuto.</h2>
+<p class="lead">Respeta los cinco momentos del press kit y les suma tres cosas: un gancho antes del logo, una pregunta igual para todos al final y el lugar exacto de cada pieza de video del manual.</p>
+</div>
+<div class="line" id="line" role="img" aria-label="Línea de tiempo del capítulo: gancho, entrada, bienvenida, cinco actos, cierre y salida, en 41 minutos y 40 segundos."></div>
+<div class="ruler" id="ruler"></div>
+<div class="key"><span>Acto de conversación</span><span class="km">Bienvenida y cierre</span><span class="kt">Pase de video</span></div>
+
+<div class="blocks" id="blocks"></div>
+
+<div class="side">
+<div class="box">
+<h3>Grabamos más de lo que sale</h3>
+<p>Calculamos de 70 a 80 minutos de conversación para quedarnos con 42. Es un estimado: lo afinamos con el piloto. Si entra una sección que rota, el tiempo sale del Acto 3, no del Acto 4.</p>
+</div>
+<div class="box">
+<h3>Antes de grabar le pedimos al invitado</h3>
+<ul>
+<li>Un objeto de su trabajo (si toca «Lo que traje»).</li>
+<li>Dos o tres anécdotas de error o de llamado imposible.</li>
+<li>Los temas de los que no quiere hablar.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Capítulos en YouTube</h3>
+<p class="note" style="margin-bottom:6px">Las marcas de sección del manual se vuelven los capítulos del video:</p>
+<div class="yt" id="yt"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="secciones">
+<div class="wrap">
+<div class="intro">
+<span class="tag">2 · Secciones</span>
+<h2>Cinco secciones fijas y cinco que rotan.</h2>
+<p class="lead">Las fijas le dan identidad al programa: el público sabe qué viene. Las que rotan se eligen según el invitado; entran una o dos por capítulo.</p>
+<p class="reel si" style="font-weight:400">Sirve como reel vertical 9:16</p>
+</div>
+<div class="grid" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="reels">
+<div class="wrap">
+<div class="intro">
+<span class="tag">2b · Clips para redes</span>
+<h2>Los seis reels de cada capítulo.</h2>
+<p class="lead">El press kit plantea 66 reels en la temporada: seis por capítulo. Esta es la receta fija, para que edición sepa qué buscar desde la grabación.</p>
+</div>
+<div class="six" id="six"></div>
+<p class="note" style="margin-top:16px">«Lo que nadie cuenta» casi nunca funciona en 60 segundos porque necesita contexto. De ahí sale mejor la cita en 4:5 del kit del invitado.</p>
+</div>
+</section>
+
+<section class="band soft" id="variantes">
+<div class="wrap">
+<div class="intro">
+<span class="tag">3 · Variantes de formato</span>
+<h2>La misma estructura, cinco maneras de usarla.</h2>
+<p class="lead">El esqueleto no cambia: cambia cuánto pesa cada acto y qué secciones entran.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Variante</th><th>Dónde</th><th>Duración</th><th>Qué cambia</th><th>Secciones que más usa</th></tr></thead>
+<tbody id="vars"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="capitulos">
+<div class="wrap">
+<div class="intro">
+<span class="tag">4 · Primeros capítulos</span>
+<h2>Cinco capítulos para arrancar, alternando set y oficio.</h2>
+<p class="lead">Empezamos en casa, con el medio de Ana, y luego alternamos con oficios que nadie imagina, para que las dos audiencias del press kit se encuentren desde el principio.</p>
+<p class="note">Invitados descritos por tipo. Ningún nombre está confirmado y los títulos son de trabajo.</p>
+</div>
+<div class="eps" id="eps"></div>
+</div>
+</section>
+
+<section class="band soft" id="preguntas">
+<div class="wrap">
+<div class="intro">
+<span class="tag">5 · Para decidir con Ana</span>
+<h2>Lo que falta decidir.</h2>
+<p class="lead">Cada pregunta trae nuestra propuesta, para que la conversación arranque de algo concreto.</p>
+</div>
+<ul class="qs" id="qs"></ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Hecho a partir del press kit «Lado B», el lienzo de identidad (prueba 1) y el manual «Backstory». Las duraciones son propuestas, no medidas: se ajustan con el piloto. No incluye datos personales de Ana ni de su familia.</p>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+// k: a = acto, m = bienvenida/cierre, t = pase
+const blocks=[
+{n:"Gancho",s:40,k:"t",sub:"Antes del logo",d:"La mejor frase del capítulo, sin contexto. Se elige en edición.",p:"Subtítulos"},
+{n:"Entrada",s:10,k:"t",sub:"Pase",d:"Fondo blanco, prende el glow, entra el logo con el episodio y el invitado.",p:"Pantalla de entrada"},
+{n:"Bienvenida",s:120,k:"m",sub:"Ana presenta",d:"Ana presenta al invitado en sus palabras. Si toca «Lo que traje», el objeto llega a la mesa aquí.",p:"Cintillo de nombre"},
+{n:"Acto 1 · Preámbulo",s:360,k:"a",sub:"Quién eres",d:"Quién eres y cómo llegaste ahí. La primera chamba, el primer «sí».",p:"Pantalla dividida"},
+{n:"Acto 2 · Explícamelo",s:300,k:"a",sub:"Sección fija",d:"«Explícamelo como si tuviera 5 años»: el oficio en palabras simples.",p:"Cortinilla 1 · gráfico Dato"},
+{n:"Acto 3 · El día a día",s:540,k:"a",sub:"Gajes del oficio",d:"El proceso, lo bueno y lo difícil. Aquí entran las secciones que rotan: el llamado más imposible, mito o verdad o cámbiame el oficio.",p:"Gráfico Dato · pantalla dividida"},
+{n:"Acto 4 · Lo que nadie cuenta",s:600,k:"a",sub:"Sección fija",d:"El despido, el trabajo sin paga, el día que quiso renunciar. Cierra con «La vez que la regamos».",p:"Cortinilla 2 · gráfico Frase"},
+{n:"Acto 5 · Yo nunca nunca",s:360,k:"a",sub:"Sección fija",d:"Tarjetas del oficio y paletas de green flag y red flag. Bajamos la intensidad del acto anterior con risa.",p:"Cortinilla 3 · paletas y tarjetas"},
+{n:"Cierre",s:150,k:"m",sub:"La pregunta de la casa",d:"La misma pregunta a todos los invitados. Después, dónde seguir al invitado y quién viene la próxima semana.",p:"Créditos · patrocinio"},
+{n:"Salida",s:20,k:"t",sub:"Pase",d:"Próximo episodio y videos sugeridos.",p:"Pantalla de salida"}
+];
+const total=blocks.reduce((a,b)=>a+b.s,0);
+let t=0;
+const rows=blocks.map(b=>{const r={...b,at:t};t+=b.s;return r});
+
+document.getElementById('line').innerHTML=rows.map(b=>{
+const w=b.s/total*100, narrow=w<6;
+const cls=b.k==='a'?'':b.k==='m'?' m':' t';
+return `<div class="seg${cls}${narrow?' n':''}" style="flex:${b.s} 1 0" title="${esc(b.n)} · ${mmss(b.s)}"><b>${esc(b.n.replace(' · ','\n'))}</b><i>${mmss(b.s)}</i></div>`;
+}).join('');
+document.querySelectorAll('.seg b').forEach(e=>e.style.whiteSpace='pre-line');
+document.getElementById('ruler').innerHTML=`<span>0:00</span><span>${Math.round(total/120)}:00</span><span>${mmss(total)}</span>`;
+
+document.getElementById('blocks').innerHTML=rows.map(b=>`<div class="blk">
+<span class="tm">${mmss(b.at)}<br>${mmss(b.s)} min</span>
+<h3>${esc(b.n)}<small>${esc(b.sub)}</small></h3>
+<p>${esc(b.d)}</p>
+<p class="pz">${esc(b.p)}</p></div>`).join('');
+
+const yt=[["Gancho",0],["Bienvenida",2],["Preámbulo",3],["Explícamelo como si tuviera 5 años",4],["El día a día",5],["Lo que nadie cuenta",6],["Yo nunca nunca",7],["La pregunta de la casa",8]];
+document.getElementById('yt').innerHTML=yt.map(([n,i])=>`${mmss(rows[i].at)} ${esc(n)}`).join('<br>');
+
+// f: fija o rota · r: si, cita, historia
+const secs=[
+{n:"Explícamelo como si tuviera 5 años",f:1,a:"Acto 2",d:"4 a 5 min",m:"El invitado explica su oficio como a un niño. Si se le escapa un tecnicismo, Ana lo para y la palabra aparece en pantalla como Dato.",r:"si"},
+{n:"Lo que nadie cuenta",f:1,a:"Acto 4",d:"6 a 7 min",m:"Lo que no sale en el currículum: el despido, el trabajo que no se pagó, el día que quiso renunciar. Ana pregunta y no juzga.",r:"cita"},
+{n:"La vez que la regamos",f:1,a:"Acto 4, al final",d:"3 min",m:"El peor error en el trabajo, con detalle: qué pasó, quién se dio cuenta y cómo se arregló, o si no se arregló.",r:"si"},
+{n:"Yo nunca nunca",f:1,a:"Acto 5",d:"5 a 6 min",m:"Ana lee tarjetas hechas para ese oficio. El invitado levanta green flag o red flag y cuenta la que quiera.",r:"si"},
+{n:"La pregunta de la casa",f:1,a:"Cierre",d:"1 min",m:"La misma pregunta a todos, al final y sin aviso. Al cierre de temporada se arma un video con todas las respuestas.",r:"si"},
+{n:"Lo que traje",f:0,a:"Bienvenida",d:"2 min",m:"El invitado trae un objeto de su trabajo y lo deja en la mesa. Queda a cuadro todo el capítulo y sirve para la miniatura.",r:"si"},
+{n:"El llamado más imposible",f:0,a:"Acto 3",d:"3 min",m:"El horario, el encargo o la condición más absurda que le han pedido. Con actores es el llamado a set; con otros oficios, el pedido del cliente o del jefe.",r:"si"},
+{n:"Mito o verdad",f:0,a:"Acto 3",d:"3 min",m:"Ana trae tres cosas que todos creemos de ese oficio. El invitado dice si es mito o verdad y explica por qué.",r:"si"},
+{n:"Cámbiame el oficio",f:0,a:"Acto 3",d:"3 a 4 min",m:"Ana intenta algo del oficio del invitado en 60 segundos: dar un aviso de cabina, detectar un correo falso, vender la taza de la mesa. Si se anima, el invitado lee una escena de telenovela.",r:"si"},
+{n:"Preguntas del público",f:0,a:"Cierre",d:"2 a 3 min",m:"Preguntas que llegan por la historia «Pregúntale a Ana». Ana elige dos y se las hace al invitado. Arranca en el capítulo 3, cuando ya hay comunidad.",r:"historia"}
+];
+const rl={si:["si","Reel 9:16"],cita:["no","Mejor como cita 4:5"],historia:["no","Va en historias, no en reel"]};
+document.getElementById('cards').innerHTML=secs.map(s=>`<article class="card${s.f?' fija':''}">
+<div class="hd"><h3>${esc(s.n)}</h3><span class="pill">${s.f?'Fija':'Rota'}</span></div>
+<p>${esc(s.m)}</p>
+<div class="meta"><span>${esc(s.a)}</span><span>${esc(s.d)}</span></div>
+<span class="reel ${rl[s.r][0]}">${rl[s.r][1]}</span></article>`).join('');
+
+const six=[["La mejor frase","El gancho del capítulo"],["Explícamelo","El oficio en un minuto"],["La vez que la regamos","La anécdota completa"],["Yo nunca nunca","Una tarjeta y su paleta"],["La que rota","Llamado, mito o cámbiame"],["La pregunta de la casa","La respuesta del invitado"]];
+document.getElementById('six').innerHTML=six.map(([a,b])=>`<div class="phone"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+const vars=[
+["Colega de actuación","En casa","Set","42 min","Ana conoce el medio: comparte más y traduce el lenguaje de set para el público. «Explícamelo» se vuelve «cómo se hace»: llorar a cuadro, grabar 30 escenas en un día.","Lo que traje, El llamado más imposible, La vez que la regamos"],
+["Otro oficio","Fuera de casa","Set","42 min","Ana llega sin saber y pregunta como el público. «Explícamelo» crece a 6 minutos y hay más gráficos Dato.","Mito o verdad, Cámbiame el oficio"],
+["En locación","De visita","El lugar de trabajo del invitado","30 a 35 min","Arranca con un recorrido de 5 minutos con cámara en mano y la conversación sigue ahí mismo, sentados. Pide permisos, sonido extra y un día de scouting.","Cámbiame el oficio en vivo; «Lo que traje» se vuelve «lo que hay aquí»"],
+["Dos versiones","Dúo","Set","45 a 50 min","Dos personas que trabajaron juntas, como una actriz y su director o un piloto y una sobrecargo, cuentan la misma anécdota cada quien a su manera.","La vez que la regamos a dos voces, Yo nunca nunca entre ellos"],
+["Especial de cierre","Lado B de Lado B","Set","25 a 30 min","Lo que no salió en la temporada: tomas falladas del propio programa, la pregunta de la casa de todos los invitados y preguntas del público para Ana.","La pregunta de la casa (todas), Preguntas del público"]
+];
+document.getElementById('vars').innerHTML=vars.map(v=>`<tr><td>${esc(v[0])}<small>${esc(v[1])}</small></td><td>${esc(v[2])}</td><td>${esc(v[3])}</td><td>${esc(v[4])}</td><td>${esc(v[5])}</td></tr>`).join('');
+
+const eps=[
+{n:"01",o:"Actuación",d:"42 min",t:"¿Cuál fue el llamado más imposible?",i:"Colega de telenovela de la generación de Ana",v:"Colega de actuación · en casa",s:["Lo que traje","Explícamelo","El llamado más imposible","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","La pregunta de la casa"],w:"Arranca donde Ana tiene más confianza y la gente se abre con ella. Es el piloto natural."},
+{n:"02",o:"Aviación",d:"42 min",t:"¿Qué pasa en la cabina cuando hay turbulencia?",i:"Piloto comercial",v:"Otro oficio · fuera de casa",s:["Mito o verdad","Explícamelo","Cámbiame el oficio","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","La pregunta de la casa"],w:"Es la pregunta con la que abre el press kit. Marca desde el segundo capítulo que el programa no es solo de actores."},
+{n:"03",o:"Actuación",d:"42 min",t:"La vez que la regamos.",i:"Actor de telenovela de los 2000",v:"Colega de actuación · en casa",s:["Explícamelo","El llamado más imposible","Lo que nadie cuenta","La vez que la regamos","Yo nunca nunca","Preguntas del público","La pregunta de la casa"],w:"Vuelve al público de la nostalgia y estrena las preguntas del público, que ya se juntaron en historias."},
+{n:"04",o:"Gajes del oficio",d:"42 min",t:"¿Cómo se atrapa a un hacker?",i:"Ingeniera en ciberseguridad",v:"Otro oficio · fuera de casa",s:["Explícamelo","Mito o verdad","Cámbiame el oficio","Lo que nadie cuenta","Yo nunca nunca","La pregunta de la casa"],w:"Es un oficio invisible que a todos nos toca. «¿Me escuchan por el celular?» es un mito o verdad que engancha solo."},
+{n:"05",o:"Ventas · locación",d:"35 min",t:"¿Quién paga un auto de lujo en efectivo?",i:"Vendedor de autos de lujo, en su agencia",v:"En locación · de visita",s:["Recorrido","El llamado más imposible","Cámbiame el oficio","Lo que nadie cuenta","Yo nunca nunca","La pregunta de la casa"],w:"Prueba el formato en locación cuando el equipo ya tiene cuatro capítulos de rodaje en set."}
+];
+document.getElementById('eps').innerHTML=eps.map(e=>`<article class="ep">
+<div><span class="tag">Ep. ${esc(e.n)} / ${esc(e.o)} / ${esc(e.d)}</span><h3>${esc(e.t)}</h3><p>${esc(e.w)}</p></div>
+<dl><div><dt>Invitado</dt><dd>${esc(e.i)}</dd></div><div><dt>Variante</dt><dd>${esc(e.v)}</dd></div>
+<div><dt>Secciones</dt><dd class="chips">${e.s.map(x=>`<span>${esc(x)}</span>`).join('')}</dd></div></dl></article>`).join('');
+
+const qs=[
+["¿Cuál es la pregunta de la casa?","Proponemos «¿Qué es lo que nunca sale a cuadro de tu trabajo?», porque repite la frase del programa. Otras opciones: «¿Cuál es el lado B de tu oficio, en una frase?» o «Si lo dejaras mañana, ¿qué extrañarías primero?»."],
+["¿42 minutos o 40?","El press kit dice 40. Proponemos 42 porque el gancho y la pregunta de la casa suman casi dos minutos. Lo confirmamos con el piloto."],
+["¿Ana cuenta también su propia «vez que la regamos»?","Proponemos que sí, cuando ella quiera y no en todos los capítulos: abre al invitado y hace sentir que es una conversación, no una entrevista."],
+["¿Ana se anima a «Cámbiame el oficio»? ¿Y el invitado a leer una escena de telenovela?","Proponemos probarlo en el capítulo 2. Es la sección con más potencial para redes, pero solo funciona si a Ana le divierte."],
+["¿Abrimos con el gancho o con Ana saludando?","El manual pone el gancho antes del logo. Proponemos gancho de 40 segundos y luego Ana; así el reel de la mejor frase sale del mismo corte."],
+["¿Anunciamos al invitado antes para recibir preguntas del público?","Proponemos anunciarlo dos o tres días antes en historias, con la plantilla de cuenta regresiva, y pedir preguntas sobre su oficio."],
+["¿Arrancamos en casa o con otro oficio?","Proponemos el capítulo 1 con una colega: es donde Ana tiene más confianza. El capítulo 2 ya rompe con un oficio inesperado."],
+["¿Cuántos capítulos en locación en la temporada 1?","Proponemos uno, el 5, para probar costo y logística antes de comprometer más."],
+["¿Qué sección puede llevar marca?","El press kit dice que cualquiera. Proponemos empezar por «Yo nunca nunca» y «La pregunta de la casa», porque son fijas y salen en reel cada semana."],
+["¿Lado B o Backstage?","El contenido funciona con cualquiera de los dos. Solo cambia el nombre del especial de cierre («Lado B de Lado B») y la manera de presentar las cortinillas."]
+];
+document.getElementById('qs').innerHTML=qs.map(([q,p])=>`<li><b>${esc(q)}</b><p><strong>Propuesta:</strong> ${esc(p)}</p></li>`).join('');
+}
+</script>
+</body>
+</html>
